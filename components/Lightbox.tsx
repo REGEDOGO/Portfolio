@@ -3,29 +3,40 @@
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
+export type LightboxItem = {
+  src: string;
+  alt: string;
+  caption?: string;
+};
+
 type LightboxProps = {
   src?: string | null;
-  images?: string[];
+  items?: LightboxItem[];
   index?: number;
   onIndexChange?: (nextIndex: number) => void;
-  alt: string;
+  alt?: string;
   caption?: string;
   onClose: () => void;
 };
 
 export default function Lightbox({
   src,
-  images,
+  items,
   index = 0,
   onIndexChange,
-  alt,
+  alt = "",
   caption,
   onClose,
 }: LightboxProps) {
-  const list = images && images.length > 0 ? images : src ? [src] : [];
+  const list: LightboxItem[] =
+    items && items.length > 0
+      ? items
+      : src
+        ? [{ src, alt, caption }]
+        : [];
   const isOpen = list.length > 0;
   const safeIndex = list.length > 0 ? ((index % list.length) + list.length) % list.length : 0;
-  const activeSrc = list[safeIndex] ?? null;
+  const activeItem = list[safeIndex] ?? null;
   const hasMultiple = list.length > 1 && typeof onIndexChange === "function";
 
   useEffect(() => {
@@ -53,12 +64,12 @@ export default function Lightbox({
 
   return (
     <AnimatePresence>
-      {activeSrc ? (
+      {activeItem ? (
         <motion.div
           className="lightbox-backdrop"
           role="dialog"
           aria-modal="true"
-          aria-label={alt}
+          aria-label={activeItem.alt}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -126,7 +137,7 @@ export default function Lightbox({
           ) : null}
 
           <motion.figure
-            key={activeSrc}
+            key={activeItem.src}
             className="lightbox-figure"
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -134,13 +145,13 @@ export default function Lightbox({
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
           >
-            <img src={activeSrc} alt={alt} className="lightbox-img" />
-            {caption || hasMultiple ? (
+            <img src={activeItem.src} alt={activeItem.alt} className="lightbox-img" />
+            {activeItem.caption || hasMultiple ? (
               <figcaption className="lightbox-caption">
-                {caption}
+                {activeItem.caption}
                 {hasMultiple ? (
                   <span className="lightbox-counter">
-                    {caption ? " · " : ""}
+                    {activeItem.caption ? " · " : ""}
                     {safeIndex + 1} / {list.length}
                   </span>
                 ) : null}

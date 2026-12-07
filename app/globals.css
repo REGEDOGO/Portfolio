@@ -722,6 +722,44 @@ tr.featured {
   font-family: var(--serif);
 }
 
+/* --- szczegóły wyceny (VAT, czas, opieka) ----------------------------------------- */
+
+.pricing-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 32px;
+}
+
+.pd-card {
+  padding: 24px 24px 22px;
+}
+
+.pd-label {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  font-weight: 600;
+}
+
+.pd-title {
+  margin-top: 8px;
+  font-family: var(--serif);
+  font-size: 1.28rem;
+  font-weight: 600;
+  color: #eef3ff;
+  line-height: 1.25;
+}
+
+.pd-text {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
 /* --- lista punktowa (przebieg) ---------------------------------------------------- */
 
 .points {
@@ -1102,6 +1140,78 @@ tr.featured {
   font-family: var(--serif);
 }
 
+/* --- opinie klientów ------------------------------------------------------------------------- */
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.testimonial-card {
+  padding: 28px 28px 24px;
+}
+
+.testimonial-quote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.18rem;
+  color: #e9eef8;
+  line-height: 1.6;
+}
+
+.testimonial-result {
+  margin-top: 12px;
+  font-size: 0.88rem;
+  color: var(--accent-2);
+}
+
+.testimonial-author {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(110, 150, 230, 0.14);
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.testimonial-author strong {
+  color: #eef3ff;
+  font-weight: 600;
+}
+
+.testimonials-empty {
+  max-width: 720px;
+  margin-inline: auto;
+  padding: clamp(28px, 4vw, 40px) clamp(24px, 4vw, 44px);
+  text-align: center;
+}
+
+.testimonials-mark {
+  display: block;
+  font-family: var(--serif);
+  font-size: 2.6rem;
+  line-height: 1;
+  color: rgba(143, 180, 242, 0.55);
+}
+
+.testimonials-empty-title {
+  margin-top: 10px;
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #eef3ff;
+}
+
+.testimonials-empty-text {
+  margin: 10px auto 0;
+  max-width: 520px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
 /* --- kontakt ------------------------------------------------------------------------------ */
 
 .kontakt-panel {
@@ -1253,6 +1363,26 @@ tr.featured {
   margin-top: 26px;
 }
 
+.k-rodo {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(110, 150, 230, 0.14);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.k-rodo-link {
+  color: var(--accent-2);
+  border-bottom: 1px solid rgba(143, 180, 242, 0.4);
+  transition: color 0.25s, border-color 0.25s;
+}
+
+.k-rodo-link:hover {
+  color: #eef3ff;
+  border-color: #8fb4f2;
+}
+
 /* --- stopka ---------------------------------------------------------------------------------- */
 
 .footer {
@@ -1277,7 +1407,8 @@ tr.featured {
 
 .footer-links {
   display: flex;
-  gap: 22px;
+  gap: 14px 22px;
+  flex-wrap: wrap;
   justify-content: center;
   margin-top: 18px;
   font-size: 0.7rem;
@@ -1429,6 +1560,67 @@ tr.featured {
   right: clamp(12px, 3vw, 28px);
 }
 
+/* --- podstrona polityki prywatności ------------------------------------------------------------- */
+
+.legal-page {
+  min-height: 100svh;
+  padding: clamp(40px, 7vw, 84px) 0;
+}
+
+.legal-back {
+  margin-bottom: 24px;
+}
+
+.legal-card {
+  padding: clamp(28px, 5vw, 56px);
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.legal-head {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.legal-head .h2 {
+  margin-top: 10px;
+}
+
+.legal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: #cdd8ec;
+  font-size: 0.96rem;
+  line-height: 1.75;
+}
+
+.legal-body h2 {
+  font-family: var(--serif);
+  font-size: 1.38rem;
+  font-weight: 600;
+  color: #eef3ff;
+  margin-bottom: 8px;
+}
+
+.legal-body ul {
+  margin-top: 8px;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.legal-link {
+  color: var(--accent-2);
+  border-bottom: 1px solid rgba(143, 180, 242, 0.4);
+}
+
+.legal-link:hover {
+  color: #eef3ff;
+  border-color: #8fb4f2;
+}
+
 /* --- responsywność ------------------------------------------------------------------------------- */
 
 @media (max-width: 1020px) {
@@ -1438,6 +1630,14 @@ tr.featured {
 }
 
 @media (max-width: 880px) {
+  .pricing-details {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+
   .kontakt-panel {
     grid-template-columns: 1fr;
   }

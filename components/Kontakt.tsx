@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
@@ -184,7 +185,7 @@ export default function Kontakt() {
                 transition={{ duration: 0.5, delay: 0.4 }}
               >
                 <a className="btn btn-primary" href={`mailto:${owner.email}`}>
-                  Napisz wiadomość
+                  Napisz e-mail
                 </a>
                 <a
                   className="btn btn-ghost"
@@ -195,6 +196,15 @@ export default function Kontakt() {
                   WhatsApp
                 </a>
               </motion.div>
+
+              <p className="k-rodo">
+                Kontakt odbywa się bezpośrednio przez e-mail, SMS lub WhatsApp — strona nie zbiera
+                danych przez ukryte formularze ani nie używa śledzących plików cookies. Wysyłając
+                wiadomość, przekazujesz dane wyłącznie w celu odpowiedzi na zapytanie (RODO).{" "}
+                <Link href="/polityka-prywatnosci" className="k-rodo-link">
+                  Polityka prywatności i cookies →
+                </Link>
+              </p>
             </div>
           </div>
         </Reveal>

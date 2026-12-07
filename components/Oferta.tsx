@@ -80,9 +80,28 @@ export default function Oferta() {
 
         <Reveal delay={0.1}>
           <p className="price-note">
-            Ceny przykładowe, orientacyjne — ostateczna wycena po ustaleniu zakresu prac i wymagań.
+            Ceny orientacyjne — ostateczna wycena po ustaleniu zakresu prac i wymagań.
           </p>
         </Reveal>
+
+        {/* szczegóły wyceny: VAT, czas realizacji, opieka */}
+        <div className="pricing-details">
+          {site.pricingDetails.map((detail, i) => (
+            <motion.div
+              key={detail.label}
+              className="pd-card frame"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.5, delay: i * 0.08 }}
+            >
+              <OrnateCorners />
+              <span className="pd-label">{detail.label}</span>
+              <h3 className="pd-title">{detail.title}</h3>
+              <p className="pd-text">{detail.text}</p>
+            </motion.div>
+          ))}
+        </div>
 
         {/* przebieg współpracy */}
         <div className="subhead" style={{ marginTop: "clamp(56px, 8vw, 84px)" }}>

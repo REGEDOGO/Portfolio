@@ -4,14 +4,12 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import SectionHeading from "./SectionHeading";
 import { OrnateCorners } from "./Ornaments";
-import Lightbox from "./Lightbox";
-import { site, type Project } from "@/config/site";
+import Lightbox, { type LightboxItem } from "./Lightbox";
+import { site, type Project, type ProjectImage } from "@/config/site";
 
 type LightboxState = {
-  images: string[];
+  items: LightboxItem[];
   index: number;
-  alt: string;
-  caption?: string;
 };
 
 function ProjectCard({
@@ -23,7 +21,7 @@ function ProjectCard({
   index: number;
   onOpenGallery: (state: LightboxState) => void;
 }) {
-  const gallery =
+  const gallery: ProjectImage[] =
     project.images && project.images.length > 0
       ? project.images
       : project.image
@@ -72,17 +70,19 @@ function ProjectCard({
               className="project-img-btn"
               onClick={() =>
                 onOpenGallery({
-                  images: gallery,
+                  items: gallery.map((img) => ({
+                    src: img.src,
+                    alt: img.alt,
+                    caption: img.caption ?? project.title,
+                  })),
                   index: slide,
-                  alt: `Podgląd — ${project.title}`,
-                  caption: project.title,
                 })
               }
-              aria-label={`Powiększ zdjęcie projektu ${project.title} na pełny ekran`}
+              aria-label={`Powiększ zdjęcie na pełny ekran: ${activeImage.caption ?? activeImage.alt}`}
             >
               <img
-                src={activeImage}
-                alt={`Podgląd ${slide + 1} — ${project.title}`}
+                src={activeImage.src}
+                alt={activeImage.alt}
                 className="project-img"
               />
               <span className="img-zoom-hint" aria-hidden="true">
@@ -135,14 +135,14 @@ function ProjectCard({
                   </svg>
                 </button>
 
-                <div className="carousel-dots" role="tablist" aria-label="Wybierz zdjęcie">
-                  {gallery.map((imgSrc, dotIndex) => (
+                <div className="carousel-dots" role="tablist" aria-label="Wybierz widok projektu">
+                  {gallery.map((img, dotIndex) => (
                     <button
-                      key={imgSrc}
+                      key={img.src}
                       type="button"
                       role="tab"
                       aria-selected={dotIndex === slide}
-                      aria-label={`Zdjęcie ${dotIndex + 1} z ${gallery.length}`}
+                      aria-label={img.caption ?? img.alt}
                       className={
                         dotIndex === slide
                           ? "carousel-dot carousel-dot--active"
@@ -259,6 +259,54 @@ export default function Projekty() {
           </>
         ) : null}
 
+        {/* Opinie klientów */}
+        <div id="opinie" className="subhead" style={{ marginTop: "clamp(56px, 8vw, 84px)" }}>
+          <SectionHeading
+            eyebrow="Rekomendacje"
+            title="Opinie klientów"
+            compact
+          />
+        </div>
+
+        {site.testimonials.length > 0 ? (
+          <div className="testimonials-grid">
+            {site.testimonials.map((item) => (
+              <motion.blockquote
+                key={item.author}
+                className="testimonial-card frame"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.55 }}
+              >
+                <OrnateCorners />
+                <p className="testimonial-quote">„{item.quote}”</p>
+                {item.result ? <p className="testimonial-result">{item.result}</p> : null}
+                <footer className="testimonial-author">
+                  <strong>{item.author}</strong>
+                  {item.role ? <span> · {item.role}</span> : null}
+                </footer>
+              </motion.blockquote>
+            ))}
+          </div>
+        ) : (
+          <motion.div
+            className="testimonials-empty frame"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.55 }}
+          >
+            <OrnateCorners />
+            <span className="testimonials-mark" aria-hidden="true">„ ”</span>
+            <p className="testimonials-empty-title">Tu pojawią się opinie klientów</p>
+            <p className="testimonials-empty-text">
+              Zbieram pierwsze rekomendacje oraz opisy efektów zrealizowanych stron — wkrótce
+              pojawią się w tym miejscu.
+            </p>
+          </motion.div>
+        )}
+
         <motion.p
           className="projects-note"
           initial={{ opacity: 0 }}
@@ -271,13 +319,11 @@ export default function Projekty() {
       </div>
 
       <Lightbox
-        images={lightbox?.images}
+        items={lightbox?.items}
         index={lightbox?.index ?? 0}
         onIndexChange={(nextIndex) =>
           setLightbox((prev) => (prev ? { ...prev, index: nextIndex } : null))
         }
-        alt={lightbox?.alt ?? ""}
-        caption={lightbox?.caption}
         onClose={() => setLightbox(null)}
       />
     </section>
