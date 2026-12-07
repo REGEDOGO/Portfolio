@@ -236,29 +236,6 @@ export default function Projekty() {
           ))}
         </div>
 
-        {site.extraProjects.length > 0 ? (
-          <>
-            <div className="subhead" style={{ marginTop: "clamp(56px, 8vw, 84px)" }}>
-              <SectionHeading
-                eyebrow="Poza stronami www"
-                title="Dodatkowe projekty"
-                compact
-              />
-            </div>
-
-            <div className={gridClassFor(site.extraProjects.length)}>
-              {site.extraProjects.map((project, i) => (
-                <ProjectCard
-                  key={project.title}
-                  project={project}
-                  index={i}
-                  onOpenGallery={setLightbox}
-                />
-              ))}
-            </div>
-          </>
-        ) : null}
-
         {/* Opinie klientów */}
         <div id="opinie" className="subhead" style={{ marginTop: "clamp(56px, 8vw, 84px)" }}>
           <SectionHeading
