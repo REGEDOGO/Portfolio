@@ -7,6 +7,7 @@ import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { OrnateCorners } from "./Ornaments";
 import Lightbox from "./Lightbox";
+import KontaktForm from "./KontaktForm";
 import { site } from "@/config/site";
 
 function MailIcon() {
@@ -198,15 +199,19 @@ export default function Kontakt() {
               </motion.div>
 
               <p className="k-rodo">
-                Kontakt odbywa się bezpośrednio przez e-mail, SMS lub WhatsApp — strona nie zbiera
-                danych przez ukryte formularze ani nie używa śledzących plików cookies. Wysyłając
-                wiadomość, przekazujesz dane wyłącznie w celu odpowiedzi na zapytanie (RODO).{" "}
+                Dane przekazane przez formularz poniżej lub bezpośrednio przez e-mail, SMS /
+                WhatsApp służą wyłącznie do odpowiedzi na zapytanie (RODO). Strona nie używa
+                śledzących plików cookies.{" "}
                 <Link href="/polityka-prywatnosci" className="k-rodo-link">
                   Polityka prywatności i cookies →
                 </Link>
               </p>
             </div>
           </div>
+        </Reveal>
+
+        <Reveal delay={0.1}>
+          <KontaktForm />
         </Reveal>
       </div>
 

@@ -53,10 +53,11 @@ export default function PolitykaPrywatnosciPage() {
             <section>
               <h2>2. Zakres i cel przetwarzania danych</h2>
               <p>
-                Strona nie zawiera zewnętrznego formularza zapisującego dane w bazie — kontakt
-                odbywa się bezpośrednio poprzez Twoją pocztę e-mail, SMS lub komunikator WhatsApp.
-                Przekazane w ten sposób dane (np. imię, adres e-mail, numer telefonu oraz treść
-                wiadomości) są przetwarzane wyłącznie w celu:
+                Dane osobowe (imię i nazwisko, adres e-mail, opcjonalny numer telefonu oraz treść
+                wiadomości) przekazywane za pośrednictwem formularza kontaktowego na stronie
+                (obsługiwanego technicznie przez usługę FormSubmit przekazującą wiadomość
+                bezpośrednio na skrzynkę e-mail administratora) lub bezpośrednio przez e-mail, SMS
+                bądź WhatsApp są przetwarzane wyłącznie w celu:
               </p>
               <ul>
                 <li>udzielenia odpowiedzi na Twoje zapytanie i przygotowania wyceny projektu,</li>
