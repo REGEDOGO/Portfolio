@@ -20,7 +20,6 @@ export default function Footer() {
           {site.owner.firstName} {site.owner.lastName}
         </p>
         <Flourish className="flourish" />
-        <p className="f-motto">„{site.hero.motto}”</p>
         <nav className="footer-links" aria-label="Nawigacja stopki">
           <a href="#oferta">Oferta</a>
           <a href="#projekty">Projekty</a>

@@ -5,7 +5,9 @@
 
 export type Offer = {
   name: string;
+  plainName: string;
   scope: string;
+  plainScope: string;
   price: string;
   featured?: boolean;
 };
@@ -65,33 +67,48 @@ export const site = {
   offers: [
     {
       name: "Strona wizytówka",
+      plainName: "Prosta strona o Tobie lub firmie",
       scope:
         "1–3 podstrony, indywidualny projekt graficzny, formularz kontaktowy, wersja mobilna, podstawowe SEO",
-      price: "od 375 zł",
+      plainScope:
+        "Krótka, estetyczna strona z informacją czym się zajmujesz i jak się z Tobą skontaktować. Dobrze wygląda na telefonie i łatwiej ją znaleźć w Google.",
+      price: "od 400 zł",
     },
     {
       name: "Landing page",
+      plainName: "Strona pod jedną ofertę lub reklamę",
       scope:
         "Strona docelowa pod kampanię, sekcje sprzedażowe, subtelne animacje, integracja z analityką",
-      price: "od 625 zł",
+      plainScope:
+        "Jedna konkretna strona nastawiona na sprzedaż wybranej usługi lub produktu — z płynnymi animacjami i podglądem, ile osób ją odwiedza.",
+      price: "od 600 zł",
     },
     {
       name: "Strona firmowa",
+      plainName: "Rozbudowana strona dla firmy",
       scope:
         "Do 8 podstron, system zarządzania treścią (CMS), blog, galeria, pełna optymalizacja SEO",
-      price: "od 1 125 zł",
+      plainScope:
+        "Pełna strona z kilkoma zakładkami, galerią zdjęć i blogiem. Dostajesz prosty panel, w którym sam zmienisz tekst lub dodasz zdjęcie bez znajomości kodu — a strona jest dobrze przygotowana pod Google.",
+      price: "od 1 200 zł",
       featured: true,
     },
     {
       name: "Sklep internetowy",
+      plainName: "Sklep do sprzedaży w internecie",
       scope:
         "Katalog produktów, koszyk, płatności online, panel klienta, integracje kurierskie",
+      plainScope:
+        "Gotowy sklep, w którym klienci wybierają produkty, płacą online (np. BLIK-iem lub kartą), a Ty wygodnie nadajesz paczki kurierem albo do paczkomatu.",
       price: "od 2 000 zł",
     },
     {
       name: "Rozwiązania indywidualne",
+      plainName: "Coś nietypowego na zamówienie",
       scope:
         "Portale, systemy rezerwacji, aplikacje webowe na zamówienie — wycena po analizie potrzeb",
+      plainScope:
+        "Jeśli potrzebujesz np. kalendarza rezerwacji wizyt, własnego kalkulatora albo nietypowego narzędzia dla klientów — opowiedz o pomyśle, a wycenię go indywidualnie.",
       price: "indywidualna",
     },
   ] as Offer[],
@@ -100,13 +117,13 @@ export const site = {
   pricingDetails: [
     {
       label: "Rozliczenie i VAT",
-      title: "Ceny końcowe (bez VAT)",
-      text: "Podane kwoty to ceny końcowe do zapłaty — rozliczenie na podstawie umowy o dzieło lub działalności nierejestrowanej, bez doliczania VAT i ukrytych kosztów.",
+      title: "Bez podatku VAT",
+      text: "Podane ceny nie zawierają VAT, ponieważ nie jestem płatnikiem VAT — są to kwoty końcowe do zapłaty (rozliczenie przez umowę o dzieło lub działalność nierejestrowaną).",
     },
     {
       label: "Czas realizacji",
-      title: "Od 5 dni do 4 tygodni",
-      text: "Strona wizytówka lub landing page powstają zwykle w 5–10 dni roboczych, a bardziej rozbudowana strona firmowa lub sklep w 2–4 tygodnie od akceptacji projektu.",
+      title: "Od 5 do 20 dni roboczych",
+      text: "Strona wizytówka lub landing page powstają zwykle w 5–10 dni roboczych, a rozbudowana strona firmowa lub sklep w 10–20 dni roboczych od akceptacji projektu.",
     },
     {
       label: "Opieka po wdrożeniu",
@@ -144,7 +161,7 @@ export const site = {
       title: "Stal i Honor — Kuźnia Artystyczna",
       desc: "Rozbudowana strona i sklep online dla kuźni artystycznej — katalog ręcznie kutych realizacji, galeria, oferta lekcji kowalstwa, renowacje oraz system wyceny.",
       tags: ["Next.js", "TypeScript", "E-commerce", "RWD"],
-      status: "W trakcie",
+      status: "Koncepcja",
       images: [
         {
           src: "/projekty/kuznia-1.png",
@@ -173,7 +190,7 @@ export const site = {
       title: "Sielsko-Zielsko — Kwiaciarnia i Rękodzieło",
       desc: "Klimatyczna strona internetowa dla wiejskiej kwiaciarni i pracowni rękodzieła — prezentacja bukietów i warsztatów, filtrowana galeria zdjęć, sklep handmade z drewnianymi dekoracjami oraz formularz kontaktowy.",
       tags: ["React", "TypeScript", "Sklep Handmade", "RWD"],
-      status: "W trakcie",
+      status: "Koncepcja",
       images: [
         {
           src: "/projekty/kwiaciarnia-1.jpg",

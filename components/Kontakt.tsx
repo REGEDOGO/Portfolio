@@ -49,6 +49,7 @@ function ChatIcon() {
 export default function Kontakt() {
   const { owner } = site;
   const waNumber = owner.phone.replace(/\D/g, "");
+  const telHref = `tel:${owner.phone.replace(/[^\d+]/g, "")}`;
   const [photoOpen, setPhotoOpen] = useState(false);
 
   return (
@@ -153,7 +154,7 @@ export default function Kontakt() {
               >
                 <span className="klabel">Telefon</span>
                 <span className="kval">
-                  <a href={`tel:${owner.phone}`} className="klink">
+                  <a href={telHref} className="klink">
                     <PhoneIcon />
                     {owner.phone}
                   </a>

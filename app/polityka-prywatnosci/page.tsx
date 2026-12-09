@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 
 export default function PolitykaPrywatnosciPage() {
   const { owner } = site;
+  const telHref = `tel:${owner.phone.replace(/[^\d+]/g, "")}`;
 
   return (
     <main className="legal-page">
@@ -43,7 +44,7 @@ export default function PolitykaPrywatnosciPage() {
                   {owner.email}
                 </a>{" "}
                 lub telefonicznie:{" "}
-                <a href={`tel:${owner.phone}`} className="legal-link">
+                <a href={telHref} className="legal-link">
                   {owner.phone}
                 </a>
                 .

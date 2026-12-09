@@ -135,6 +135,15 @@ export default function Hero() {
         >
           „{site.hero.motto}”
         </motion.p>
+
+        <motion.p
+          className="hero-bio"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.8, duration: 0.75 }}
+        >
+          {site.owner.description}
+        </motion.p>
       </motion.div>
 
       <motion.div
