@@ -262,8 +262,6 @@ export const site = {
     {
       quote: "Rzetelne podejście do projektu od pierwszego kontaktu aż po wdrożenie strony na serwer. Całość zrealizowana zgodnie z ustaleniami. Z czystym sumieniem polecam każdemu, kto szuka sprawdzonego wykonawcy.",
       author: "Zabytkowa Stacja Kolei Wąskotorowej w Rudach",
-      role: "test1",
-      result: "test2",
     }
   ] as Testimonial[],
 };
