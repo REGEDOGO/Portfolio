@@ -258,5 +258,12 @@ export const site = {
 
   // --- Opinie klientów -------------------------------------------------------
   // Gdy zbierzesz pierwsze opinie (np. od klienta kolejki wąskotorowej), dodaj je tutaj.
-  testimonials: [] as Testimonial[],
+  testimonials: [
+    {
+      quote: "Rzetelne podejście do projektu od pierwszego kontaktu aż po wdrożenie strony na serwer. Całość zrealizowana zgodnie z ustaleniami. Z czystym sumieniem polecam każdemu, kto szuka sprawdzonego wykonawcy.",
+      author: "Zabytkowa Stacja Kolei Wąskotorowej w Rudach",
+      role?: "test1",
+      result?: "test2",
+    }
+  ] as Testimonial[],
 };
