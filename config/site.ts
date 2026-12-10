@@ -73,7 +73,7 @@ export const site = {
         "1–3 podstrony, indywidualny projekt graficzny, formularz kontaktowy, wersja mobilna, podstawowe SEO",
       plainScope:
         "Krótka, estetyczna strona z informacją czym się zajmujesz i jak się z Tobą skontaktować. Dobrze wygląda na telefonie i łatwiej ją znaleźć w Google.",
-      price: "od 400 zł",
+      price: "od 300 zł",
     },
     {
       name: "Landing page",
@@ -82,7 +82,7 @@ export const site = {
         "Strona docelowa pod kampanię, sekcje sprzedażowe, subtelne animacje, integracja z analityką",
       plainScope:
         "Jedna konkretna strona nastawiona na sprzedaż wybranej usługi lub produktu — z płynnymi animacjami i podglądem, ile osób ją odwiedza.",
-      price: "od 600 zł",
+      price: "od 500 zł",
     },
     {
       name: "Strona firmowa",
@@ -91,7 +91,7 @@ export const site = {
         "Do 8 podstron, system zarządzania treścią (CMS), blog, galeria, pełna optymalizacja SEO",
       plainScope:
         "Pełna strona z kilkoma zakładkami, galerią zdjęć i blogiem. Dostajesz prosty panel, w którym sam zmienisz tekst lub dodasz zdjęcie bez znajomości kodu — a strona jest dobrze przygotowana pod Google.",
-      price: "od 1 200 zł",
+      price: "od 1 000 zł",
       featured: true,
     },
     {
