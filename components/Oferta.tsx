@@ -16,7 +16,7 @@ export default function Oferta() {
         <SectionHeading
           eyebrow="Oferta · Cennik"
           title="Strony szyte na miarę"
-          lead="Każdy projekt traktuję jak dzieło — od skromnej wizytówki po rozbudowany sklep. Poniżej zakres prac i orientacyjne ceny dla poszczególnych typów stron."
+          lead="Każdy projekt traktuję jak dzieło — od skromnej wizytówki po rozbudowany sklep. Poniżej przykładowy zakres prac i ceny wyjściowe dla poszczególnych typów stron."
         />
 
         {/* przełącznik języka cennika */}
@@ -82,7 +82,7 @@ export default function Oferta() {
 
         <Reveal delay={0.1}>
           <p className="price-note">
-            Ceny orientacyjne — ostateczna wycena po ustaleniu zakresu prac i wymagań.
+            Ceny od podanych kwot — dokładną wycenę przygotowuję po poznaniu zakresu prac i wymagań.
           </p>
         </Reveal>
 

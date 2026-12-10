@@ -23,7 +23,7 @@ export default function Footer() {
         <nav className="footer-links" aria-label="Nawigacja stopki">
           <a href="#oferta">Oferta</a>
           <a href="#projekty">Projekty</a>
-          <a href="#opinie">Opinie</a>
+          <a href="#opinie">{site.testimonials.length === 1 ? "Opinia" : "Opinie"}</a>
           <a href="#kontakt">Kontakt</a>
           <Link href="/polityka-prywatnosci">Polityka prywatności</Link>
         </nav>

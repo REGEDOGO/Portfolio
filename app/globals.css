@@ -94,7 +94,8 @@ button {
   margin-inline: auto;
 }
 
-section[id] {
+section[id],
+div[id] {
   scroll-margin-top: 90px;
 }
 
@@ -809,7 +810,7 @@ tr.featured {
 
 .pricing-details {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 22px;
   margin-top: 32px;
 }
@@ -1231,6 +1232,11 @@ tr.featured {
   gap: 24px;
   max-width: 960px;
   margin-inline: auto;
+}
+
+.testimonials-grid--single {
+  grid-template-columns: 1fr;
+  max-width: 720px;
 }
 
 .testimonial-card {

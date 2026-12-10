@@ -40,6 +40,7 @@ export type Testimonial = {
   quote: string;
   author: string;
   role?: string;
+  date?: string;
   result?: string;
 };
 
@@ -113,22 +114,27 @@ export const site = {
     },
   ] as Offer[],
 
-  // --- Szczegóły wyceny (VAT, czas realizacji, opieka) -----------------------
+  // --- Szczegóły wyceny (VAT, koszty, warunki współpracy, terminy i opieka) ---
   pricingDetails: [
     {
       label: "Rozliczenie i VAT",
       title: "Bez podatku VAT",
-      text: "Podane ceny nie zawierają VAT, ponieważ nie jestem płatnikiem VAT — są to kwoty końcowe do zapłaty (rozliczenie przez umowę o dzieło lub działalność nierejestrowaną).",
+      text: "Ceny w tabeli to kwoty wyjściowe („od”) — dokładną wycenę przygotowuję po ustaleniu zakresu. Nie jestem płatnikiem VAT, więc do uzgodnionej kwoty nie doliczam podatku (umowa o dzieło lub działalność nierejestrowana).",
     },
     {
-      label: "Czas realizacji",
-      title: "Od 5 do 20 dni roboczych",
-      text: "Strona wizytówka lub landing page powstają zwykle w 5–10 dni roboczych, a rozbudowana strona firmowa lub sklep w 10–20 dni roboczych od akceptacji projektu.",
+      label: "Co jest w cenie",
+      title: "Jasny podział kosztów",
+      text: "W cenie zawarty jest projekt, kodowanie, wdrożenie oraz 30 dni wsparcia technicznego po starcie. Domena, hosting oraz ewentualne płatne integracje lub licencje zewnętrzne są opłacane osobno przez klienta — pomagam w ich wyborze i konfiguracji.",
     },
     {
-      label: "Opieka po wdrożeniu",
-      title: "30 dni wsparcia w cenie",
-      text: "Pierwszy miesiąc opieki technicznej i drobnych poprawek jest wliczony w cenę. Późniejsze aktualizacje lub rozbudowa — opcjonalnie od 50 zł / mies. albo rozliczane jednorazowo.",
+      label: "Warunki współpracy",
+      title: "Zaliczka, poprawki i prawa",
+      text: "Współpracę rozpoczynamy po wpłacie zaliczki 30–50% ustalonej wyceny. W cenie masz 2 tury poprawek, a pełne prawa do kodu i plików strony przechodzą na Ciebie po opłaceniu całości.",
+    },
+    {
+      label: "Terminy i opieka",
+      title: "5–20 dni roboczych · 30 dni wsparcia",
+      text: "Wizytówka lub landing page powstają zwykle w 5–10 dni roboczych, a strona firmowa lub sklep w 10–20 dni roboczych od akceptacji projektu. Po 30 dniach darmowego wsparcia dalsza opieka jest opcjonalna — od 50 zł / mies. lub rozliczana jednorazowo.",
     },
   ] as PricingDetail[],
 
@@ -147,7 +153,7 @@ export const site = {
     {
       glyph: "I",
       title: "Zabytkowa Stacja Kolei Wąskotorowej w Rudach",
-      desc: "Oficjalna strona internetowa zabytkowej stacji kolejki wąskotorowej w Rudach — przejrzysty rozkład jazdy, aktualności, galeria oraz integracja z systemem sprzedaży biletów online.",
+      desc: "Oficjalna strona internetowa zabytkowej stacji kolejki wąskotorowej w Rudach — przejrzysty rozkład jazdy, aktualności, galeria oraz informacje dla odwiedzających.",
       tags: ["WordPress", "Elementor", "Strona firmowa", "RWD"],
       url: "https://kolejkarudy.pl/",
       image: {
@@ -159,9 +165,9 @@ export const site = {
     {
       glyph: "II",
       title: "Stal i Honor — Kuźnia Artystyczna",
-      desc: "Rozbudowana strona i sklep online dla kuźni artystycznej — katalog ręcznie kutych realizacji, galeria, oferta lekcji kowalstwa, renowacje oraz system wyceny.",
+      desc: "Projekt koncepcyjny strony i sklepu online dla kuźni artystycznej (niezrealizowany komercyjnie) — planowane funkcje obejmują katalog ręcznie kutych realizacji, galerię, ofertę lekcji kowalstwa, renowacje oraz formularz wyceny.",
       tags: ["Next.js", "TypeScript", "E-commerce", "RWD"],
-      status: "Koncepcja",
+      status: "Projekt koncepcyjny",
       images: [
         {
           src: "/projekty/kuznia-1.png",
@@ -188,9 +194,9 @@ export const site = {
     {
       glyph: "III",
       title: "Sielsko-Zielsko — Kwiaciarnia i Rękodzieło",
-      desc: "Klimatyczna strona internetowa dla wiejskiej kwiaciarni i pracowni rękodzieła — prezentacja bukietów i warsztatów, filtrowana galeria zdjęć, sklep handmade z drewnianymi dekoracjami oraz formularz kontaktowy.",
+      desc: "Projekt koncepcyjny strony internetowej dla wiejskiej kwiaciarni i pracowni rękodzieła (niezrealizowany komercyjnie) — planowane funkcje obejmują prezentację bukietów i warsztatów, filtrowaną galerię zdjęć, sekcję sklepu handmade z drewnianymi dekoracjami oraz formularz kontaktowy.",
       tags: ["React", "TypeScript", "Sklep Handmade", "RWD"],
-      status: "Koncepcja",
+      status: "Projekt koncepcyjny",
       images: [
         {
           src: "/projekty/kwiaciarnia-1.jpg",
@@ -233,7 +239,7 @@ export const site = {
     {
       glyph: "II",
       title: "Kanał YouTube — Rege",
-      desc: "Mój autorski kanał na YouTube (@regedogo) z ponad 3,7 tys. subskrybentów i ponad 130 filmami — materiały gamingowe, montaż wideo oraz własna twórczość internetowa.",
+      desc: "Mój autorski kanał na YouTube (@regedogo) z ponad 3,7 tys. subskrybentów i ponad 130 filmami (stan na grudzień 2026) — materiały gamingowe, montaż wideo oraz własna twórczość internetowa.",
       tags: ["YouTube", "Montaż wideo", "Twórczość"],
       url: "https://www.youtube.com/@regedogo",
       image: {
@@ -245,8 +251,8 @@ export const site = {
     {
       glyph: "III",
       title: "USOS+ — własna aplikacja studencka",
-      desc: "Własna aplikacja desktopowa stworzona w Electronie — plan zajęć, notatki z obsługą LaTeX oraz sprawdziany i zadania. Łączy się z Dyskiem Google, dzięki czemu pliki nie wymagają oddzielnego serwera i mogą łatwo być przekazywane między urządzeniami (wliczając telefon).",
-      note: "Dla wszystkich studentów: Jak na razie nie planuję udostępniać aplikacji dla innych.",
+      desc: "Własna aplikacja desktopowa stworzona w Electronie — plan zajęć, notatki z obsługą LaTeX oraz sprawdziany i zadania. Zapisuje dane na Dysku Google, dzięki czemu nie wymaga osobnego serwera, a zapisane notatki i pliki można przeglądać również na innych urządzeniach (np. w aplikacji Dysk Google na telefonie).",
+      note: "Projekt prywatny na własny użytek — aplikacja nie jest obecnie udostępniana publicznie.",
       tags: ["Electron", "Dysk Google", "LaTeX", "Desktop"],
       images: [
         {
@@ -274,11 +280,11 @@ export const site = {
   ] as Project[],
 
   // --- Opinie klientów -------------------------------------------------------
-  // Gdy zbierzesz pierwsze opinie (np. od klienta kolejki wąskotorowej), dodaj je tutaj.
+  // Gdy uzupełnisz dane osoby (za jej zgodą), możesz dodać pola `role` (stanowisko) i `date` (np. "grudzień 2026").
   testimonials: [
     {
       quote: "Rzetelne podejście do projektu od pierwszego kontaktu aż po wdrożenie strony na serwer. Całość zrealizowana zgodnie z ustaleniami. Z czystym sumieniem polecam każdemu, kto szuka sprawdzonego wykonawcy.",
       author: "Zabytkowa Stacja Kolei Wąskotorowej w Rudach",
-    }
+    },
   ] as Testimonial[],
 };

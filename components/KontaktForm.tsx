@@ -176,7 +176,7 @@ export default function KontaktForm() {
               animate={{ opacity: 1, y: 0 }}
             >
               <h4>Dziękuję! Wiadomość została wysłana.</h4>
-              <p>Odpowiem najszybciej jak to możliwe — zwykle jeszcze tego samego dnia.</p>
+              <p>Odpowiem najszybciej jak to możliwe — zwykle w ciągu 24 godzin w dni robocze.</p>
               <button
                 type="button"
                 className="btn btn-ghost"

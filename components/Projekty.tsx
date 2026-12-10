@@ -221,8 +221,8 @@ export default function Projekty() {
       <div className="container">
         <SectionHeading
           eyebrow="Projekty"
-          title="Wybrane realizacje"
-          lead="Każda realizacja to osobna historia — przegląd projektów, nad którymi pracowałem, wraz z technologiami, które w nich wykorzystałem."
+          title="Realizacje i projekty koncepcyjne"
+          lead="Przegląd wdrożonych stron oraz autorskich projektów koncepcyjnych — wraz z wykorzystanymi technologiami i planowanym zakresem funkcji."
         />
 
         <div className={gridClassFor(site.projects.length)}>
@@ -239,14 +239,20 @@ export default function Projekty() {
         {/* Opinie klientów */}
         <div id="opinie" className="subhead" style={{ marginTop: "clamp(56px, 8vw, 84px)" }}>
           <SectionHeading
-            eyebrow="Rekomendacje"
-            title="Opinie klientów"
+            eyebrow={site.testimonials.length === 1 ? "Rekomendacja" : "Rekomendacje"}
+            title={site.testimonials.length === 1 ? "Opinia klienta" : "Opinie klientów"}
             compact
           />
         </div>
 
         {site.testimonials.length > 0 ? (
-          <div className="testimonials-grid">
+          <div
+            className={
+              site.testimonials.length === 1
+                ? "testimonials-grid testimonials-grid--single"
+                : "testimonials-grid"
+            }
+          >
             {site.testimonials.map((item) => (
               <motion.blockquote
                 key={item.author}
@@ -262,6 +268,7 @@ export default function Projekty() {
                 <footer className="testimonial-author">
                   <strong>{item.author}</strong>
                   {item.role ? <span> · {item.role}</span> : null}
+                  {item.date ? <span> · {item.date}</span> : null}
                 </footer>
               </motion.blockquote>
             ))}

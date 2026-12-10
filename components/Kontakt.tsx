@@ -58,7 +58,7 @@ export default function Kontakt() {
         <SectionHeading
           eyebrow="Kontakt"
           title="Napisz do mnie"
-          lead="Masz pomysł na stronę albo pytanie o wycenę? Najszybciej dogadamy się przez wiadomość — odpowiadam zwykle tego samego dnia."
+          lead="Masz pomysł na stronę albo pytanie o wycenę? Najszybciej dogadamy się przez wiadomość — odpowiadam zwykle w ciągu 24 godzin w dni robocze."
         />
 
         <Reveal>

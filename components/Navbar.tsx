@@ -9,7 +9,7 @@ const LINKS = [
   { href: "#start", label: "Start" },
   { href: "#oferta", label: "Oferta" },
   { href: "#projekty", label: "Projekty" },
-  { href: "#opinie", label: "Opinie" },
+  { href: "#opinie", label: site.testimonials.length === 1 ? "Opinia" : "Opinie" },
   { href: "#kontakt", label: "Kontakt" },
 ];
 
