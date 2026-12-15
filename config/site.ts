@@ -18,6 +18,11 @@ export type PricingDetail = {
   text: string;
 };
 
+export type HeroFact = {
+  label: string;
+  value: string;
+};
+
 export type ProjectImage = {
   src: string;
   alt: string;
@@ -25,7 +30,7 @@ export type ProjectImage = {
 };
 
 export type Project = {
-  glyph: string;
+  glyph?: string;
   title: string;
   desc: string;
   note?: string;
@@ -45,72 +50,86 @@ export type Testimonial = {
 };
 
 export const site = {
-  // --- Twoje dane ------------------------------------------------------------
+  // --- Dane właściciela -------------------------------------------------------
   owner: {
     firstName: "Szymon",
     lastName: "Gilner",
-    initials: "SG", // inicjały do herbu, monogramu i awatara
+    initials: "SG",
+    role: "Projektowanie i tworzenie stron internetowych",
     description:
-      "Jestem studentem i freelancerem — ukończyłem technikum na kierunku programista, a aktualnie studiuję matematykę na Politechnice Śląskiej. Liczy się dla mnie tworzenie dobrych stron w dobrej cenie.",
-    photo: "/zdjecie.jpg" as string | null, // ścieżka do zdjęcia w folderze public/
+      "Ukończyłem technikum na kierunku technik programista, a obecnie studiuję matematykę na Politechnice Śląskiej. Tworzę strony internetowe i sklepy dla firm z całej Polski, w bezpośrednim kontakcie i bez narzutu agencji.",
+    photo: "/zdjecie.jpg" as string | null,
     email: "szymon.gilner.kontakt@gmail.com",
     phone: "+48 787 682 251",
   },
 
   hero: {
-    motto: "Precyzyjnie. Solidnie. Po szlachecku.",
+    motto: "Tworzę szybkie strony i sklepy dla polskich firm.",
     tagline:
-      "Projektuję i buduję strony internetowe, w których elegancja spotyka się z technologią — szyte na miarę, jak najlepszy kontusz.",
+      "Pracujesz bezpośrednio z programistą, od projektu po wdrożenie na Twojej domenie, z jasnym cennikiem od\u00A01\u00A0000\u00A0zł.",
+    facts: [
+      {
+        label: "Wykształcenie",
+        value: "Technik programista, student matematyki na Politechnice Śląskiej",
+      },
+      {
+        label: "Rozliczenie",
+        value: "Bez 23%\u00A0VAT (umowa o dzieło lub działalność nierejestrowana)",
+      },
+      {
+        label: "Czas wdrożenia",
+        value: "Od 5 do 20 dni roboczych od akceptacji projektu",
+      },
+    ] as HeroFact[],
   },
 
   // --- Oferta: tabela cen ----------------------------------------------------
-  // Ceny orientacyjne — dostosuj do siebie.
   offers: [
     {
       name: "Strona wizytówka",
       plainName: "Prosta strona o Tobie lub firmie",
       scope:
-        "1–3 podstrony, indywidualny projekt graficzny, formularz kontaktowy, wersja mobilna, podstawowe SEO",
+        "Od 1 do 3 podstron, indywidualny projekt graficzny, formularz kontaktowy, wersja mobilna oraz podstawowe SEO",
       plainScope:
-        "Krótka, estetyczna strona z informacją czym się zajmujesz i jak się z Tobą skontaktować. Dobrze wygląda na telefonie i łatwiej ją znaleźć w Google.",
-      price: "od 300 zł",
+        "Krótka, przejrzysta strona z ofertą i danymi kontaktowymi. Dobrze wygląda na telefonie i łatwiej ją znaleźć w Google.",
+      price: "od 1\u00A0000\u00A0zł",
     },
     {
       name: "Landing page",
-      plainName: "Strona pod jedną ofertę lub reklamę",
+      plainName: "Strona pod jedną usługę lub reklamę",
       scope:
-        "Strona docelowa pod kampanię, sekcje sprzedażowe, subtelne animacje, integracja z analityką",
+        "Strona docelowa pod kampanię, sekcje sprzedażowe, konfiguracja formularzy i podpięcie analityki",
       plainScope:
-        "Jedna konkretna strona nastawiona na sprzedaż wybranej usługi lub produktu — z płynnymi animacjami i podglądem, ile osób ją odwiedza.",
-      price: "od 500 zł",
+        "Jedna konkretna strona nastawiona na zapytania o wybraną usługę lub produkt, z czytelnym układem i podglądem statystyk odwiedzin.",
+      price: "od 1\u00A0200\u00A0zł",
     },
     {
       name: "Strona firmowa",
       plainName: "Rozbudowana strona dla firmy",
       scope:
-        "Do 8 podstron, system zarządzania treścią (CMS), blog, galeria, pełna optymalizacja SEO",
+        "Do 8 podstron, panel CMS do samodzielnej edycji treści, aktualności lub blog, galeria oraz pełna optymalizacja SEO",
       plainScope:
-        "Pełna strona z kilkoma zakładkami, galerią zdjęć i blogiem. Dostajesz prosty panel, w którym sam zmienisz tekst lub dodasz zdjęcie bez znajomości kodu — a strona jest dobrze przygotowana pod Google.",
-      price: "od 1 000 zł",
+        "Pełna strona z kilkoma zakładkami, galerią zdjęć i aktualnościami. Dostajesz prosty panel, w którym sam zmienisz tekst lub dodasz zdjęcie bez znajomości kodu.",
+      price: "od 2\u00A0200\u00A0zł",
       featured: true,
     },
     {
       name: "Sklep internetowy",
       plainName: "Sklep do sprzedaży w internecie",
       scope:
-        "Katalog produktów, koszyk, płatności online, panel klienta, integracje kurierskie",
+        "Katalog produktów, koszyk, płatności online (BLIK i karta), panel zamówień oraz integracje z kurierami i paczkomatami",
       plainScope:
-        "Gotowy sklep, w którym klienci wybierają produkty, płacą online (np. BLIK-iem lub kartą), a Ty wygodnie nadajesz paczki kurierem albo do paczkomatu.",
-      price: "od 2 000 zł",
+        "Gotowy sklep, w którym klienci wybierają produkty, płacą online, a Ty wygodnie nadajesz paczki kurierem albo do paczkomatu.",
+      price: "od 3\u00A0800\u00A0zł",
     },
     {
       name: "Rozwiązania indywidualne",
-      plainName: "Coś nietypowego na zamówienie",
+      plainName: "Aplikacja lub system na zamówienie",
       scope:
-        "Portale, systemy rezerwacji, aplikacje webowe na zamówienie — wycena po analizie potrzeb",
+        "Systemy rezerwacji, kalkulatory wycen oraz dedykowane narzędzia webowe przygotowane po analizie potrzeb",
       plainScope:
-        "Jeśli potrzebujesz np. kalendarza rezerwacji wizyt, własnego kalkulatora albo nietypowego narzędzia dla klientów — opowiedz o pomyśle, a wycenię go indywidualnie.",
-      price: "indywidualna",
+        "Jeśli potrzebujesz kalendarza rezerwacji wizyt, własnego kalkulatora albo nietypowego narzędzia dla klientów, opowiedz o pomyśle przed wyceną.",
+      price: "wycena indywidualna",
     },
   ] as Offer[],
 
@@ -118,105 +137,103 @@ export const site = {
   pricingDetails: [
     {
       label: "Rozliczenie i VAT",
-      title: "Bez podatku VAT",
-      text: "Ceny w tabeli to kwoty wyjściowe („od”) — dokładną wycenę przygotowuję po ustaleniu zakresu. Nie jestem płatnikiem VAT, więc do uzgodnionej kwoty nie doliczam podatku (umowa o dzieło lub działalność nierejestrowana).",
+      title: "Bez podatku VAT (23%)",
+      text: "Ceny w tabeli to kwoty wyjściowe („od”), a dokładną wycenę przygotowuję po poznaniu zakresu. Nie jestem płatnikiem VAT, więc do uzgodnionej kwoty nie doliczam podatku (umowa o dzieło lub działalność nierejestrowana).",
     },
     {
-      label: "Co jest w cenie",
-      title: "Jasny podział kosztów",
-      text: "W cenie zawarty jest projekt, kodowanie, wdrożenie oraz 30 dni wsparcia technicznego po starcie. Domena, hosting oraz ewentualne płatne integracje lub licencje zewnętrzne są opłacane osobno przez klienta — pomagam w ich wyborze i konfiguracji.",
+      label: "Zakres wyceny",
+      title: "Co obejmuje cena, a co opłacasz osobno",
+      text: "W cenie zawarty jest projekt graficzny, kodowanie, wdrożenie oraz 30 dni wsparcia technicznego po starcie. Domena, hosting oraz ewentualne płatne integracje lub licencje zewnętrzne są opłacane osobno przez klienta, a ja pomagam w ich wyborze i konfiguracji.",
     },
     {
       label: "Warunki współpracy",
-      title: "Zaliczka, poprawki i prawa",
-      text: "Współpracę rozpoczynamy po wpłacie zaliczki 30–50% ustalonej wyceny. W cenie masz 2 tury poprawek, a pełne prawa do kodu i plików strony przechodzą na Ciebie po opłaceniu całości.",
+      title: "Zaliczka, poprawki i prawa do kodu",
+      text: "Współpracę rozpoczynamy po wpłacie zaliczki w wysokości od 30 do 50% ustalonej wyceny. W cenie masz 2 tury poprawek, a pełne prawa do kodu i plików strony przechodzą na Ciebie po opłaceniu całości.",
     },
     {
-      label: "Terminy i opieka",
-      title: "5–20 dni roboczych · 30 dni wsparcia",
-      text: "Wizytówka lub landing page powstają zwykle w 5–10 dni roboczych, a strona firmowa lub sklep w 10–20 dni roboczych od akceptacji projektu. Po 30 dniach darmowego wsparcia dalsza opieka jest opcjonalna — od 50 zł / mies. lub rozliczana jednorazowo.",
+      label: "Terminy i wsparcie",
+      title: "Od 5 do 20 dni roboczych i 30 dni opieki",
+      text: "Wizytówka lub landing page powstają zwykle w 5 do 10 dni roboczych, a strona firmowa lub sklep w 10 do 20 dni roboczych od akceptacji projektu. Po 30 dniach wsparcia w cenie dalsza opieka jest opcjonalna: od 100\u00A0zł miesięcznie lub rozliczana jednorazowo.",
     },
   ] as PricingDetail[],
 
-  // --- Przebieg współpracy: lista punktowa -----------------------------------
+  // --- Przebieg współpracy ---------------------------------------------------
   process: [
-    "Konsultacje — poznanie potrzeb, celów i wizji projektu",
-    "Wycena i harmonogram — ustalamy zakres prac, terminy i budżet",
-    "Projekt graficzny — koncepcja wizualna przedstawiona do akceptacji",
-    "Realizacja — kodowanie, animacje i integracje",
-    "Testy i wdrożenie — publikacja strony na Twojej domenie",
-    "Opieka po starcie — wsparcie, aktualizacje i dalszy rozwój",
+    "Rozmowa o potrzebach: ustalamy cel strony, grupę odbiorców i zakres funkcji",
+    "Wycena i harmonogram: potwierdzamy dokładną kwotę, zaliczkę i terminy etapów",
+    "Projekt graficzny: przygotowuję makietę i wygląd strony do Twojej akceptacji",
+    "Realizacja: koduję stronę, wdrażam formularze i konfiguruję widoki mobilne",
+    "Testy i publikacja: uruchamiamy gotową stronę pod Twoją domeną i hostingiem",
+    "Wsparcie po starcie: przez 30 dni pomagam przy drobnych zmianach i obsłudze",
   ],
 
   // --- Projekty (strony internetowe) -----------------------------------------
   projects: [
     {
-      glyph: "I",
       title: "Zabytkowa Stacja Kolei Wąskotorowej w Rudach",
-      desc: "Oficjalna strona internetowa zabytkowej stacji kolejki wąskotorowej w Rudach — przejrzysty rozkład jazdy, aktualności, galeria oraz informacje dla odwiedzających.",
+      desc: "Oficjalna strona internetowa zabytkowej stacji kolejki wąskotorowej w Rudach z przejrzystym rozkładem jazdy, aktualnościami, galerią zdjęć i najważniejszymi informacjami dla odwiedzających.",
       tags: ["WordPress", "Elementor", "Strona firmowa", "RWD"],
+      status: "Wdrożenie komercyjne",
       url: "https://kolejkarudy.pl/",
       image: {
         src: "/projekty/kolejkarudy.png",
         alt: "Strona główna Zabytkowej Stacji Kolei Wąskotorowej w Rudach z sekcją powitalną i aktualnościami",
-        caption: "Kolejka Rudy — strona główna i aktualności",
+        caption: "Kolejka Rudy: strona główna i aktualności",
       },
     },
     {
-      glyph: "II",
-      title: "Stal i Honor — Kuźnia Artystyczna",
-      desc: "Projekt koncepcyjny strony i sklepu online dla kuźni artystycznej (niezrealizowany komercyjnie) — planowane funkcje obejmują katalog ręcznie kutych realizacji, galerię, ofertę lekcji kowalstwa, renowacje oraz formularz wyceny.",
+      title: "Stal i Honor: kuźnia artystyczna",
+      desc: "Projekt koncepcyjny strony i sklepu online dla kuźni artystycznej (niezrealizowany komercyjnie). Planowane funkcje obejmują katalog ręcznie kutych realizacji, galerię, ofertę lekcji kowalstwa, renowacje oraz formularz wyceny.",
       tags: ["Next.js", "TypeScript", "E-commerce", "RWD"],
       status: "Projekt koncepcyjny",
       images: [
         {
           src: "/projekty/kuznia-1.png",
-          alt: "Stal i Honor — ekran główny kuźni artystycznej z hasłem Ogień. Stal. Honor.",
-          caption: "Stal i Honor — sekcja główna (Hero)",
+          alt: "Stal i Honor: ekran główny kuźni artystycznej z hasłem Ogień. Stal. Honor.",
+          caption: "Stal i Honor: sekcja główna",
         },
         {
           src: "/projekty/kuznia-2.png",
-          alt: "Stal i Honor — sekcja Centrum kuźni z kartami ścieżek pracowni",
-          caption: "Stal i Honor — Centrum kuźni i nawigacja",
+          alt: "Stal i Honor: sekcja Centrum kuźni z kartami ścieżek pracowni",
+          caption: "Stal i Honor: nawigacja pracowni",
         },
         {
           src: "/projekty/kuznia-3.png",
-          alt: "Stal i Honor — katalog wybranych realizacji kowalskich",
-          caption: "Stal i Honor — katalog realizacji",
+          alt: "Stal i Honor: katalog wybranych realizacji kowalskich",
+          caption: "Stal i Honor: katalog realizacji",
         },
         {
           src: "/projekty/kuznia-4.png",
-          alt: "Stal i Honor — sklep online z ręcznie kutym rękodziełem gotowym do wysyłki",
-          caption: "Stal i Honor — sklep online z wyrobami gotowymi",
+          alt: "Stal i Honor: sklep online z ręcznie kutym rękodziełem gotowym do wysyłki",
+          caption: "Stal i Honor: sklep z wyrobami gotowymi",
         },
       ],
     },
     {
-      glyph: "III",
-      title: "Sielsko-Zielsko — Kwiaciarnia i Rękodzieło",
-      desc: "Projekt koncepcyjny strony internetowej dla wiejskiej kwiaciarni i pracowni rękodzieła (niezrealizowany komercyjnie) — planowane funkcje obejmują prezentację bukietów i warsztatów, filtrowaną galerię zdjęć, sekcję sklepu handmade z drewnianymi dekoracjami oraz formularz kontaktowy.",
+      title: "Sielsko-Zielsko: kwiaciarnia i rękodzieło",
+      desc: "Projekt koncepcyjny strony internetowej dla wiejskiej kwiaciarni i pracowni rękodzieła (niezrealizowany komercyjnie). Planowane funkcje obejmują prezentację bukietów i warsztatów, filtrowaną galerię zdjęć, sekcję sklepu handmade z drewnianymi dekoracjami oraz formularz kontaktowy.",
       tags: ["React", "TypeScript", "Sklep Handmade", "RWD"],
       status: "Projekt koncepcyjny",
       images: [
         {
           src: "/projekty/kwiaciarnia-1.jpg",
-          alt: "Sielsko-Zielsko — strona główna kwiaciarni z godzinami otwarcia i adresem",
-          caption: "Sielsko-Zielsko — strona główna",
+          alt: "Sielsko-Zielsko: strona główna kwiaciarni z godzinami otwarcia i adresem",
+          caption: "Sielsko-Zielsko: strona główna",
         },
         {
           src: "/projekty/kwiaciarnia-2.jpg",
-          alt: "Sielsko-Zielsko — filtrowana galeria zdjęć bukietów, wnętrza i warsztatów",
-          caption: "Sielsko-Zielsko — filtrowana galeria zdjęć",
+          alt: "Sielsko-Zielsko: filtrowana galeria zdjęć bukietów, wnętrza i warsztatów",
+          caption: "Sielsko-Zielsko: filtrowana galeria zdjęć",
         },
         {
           src: "/projekty/kwiaciarnia-3.jpg",
-          alt: "Sielsko-Zielsko — sklep handmade z drewnianymi dekoracjami i świecznikami",
-          caption: "Sielsko-Zielsko — sklep Handmade",
+          alt: "Sielsko-Zielsko: sklep handmade z drewnianymi dekoracjami i świecznikami",
+          caption: "Sielsko-Zielsko: sklep handmade",
         },
         {
           src: "/projekty/kwiaciarnia-4.jpg",
-          alt: "Sielsko-Zielsko — podstrona kontaktowa z danymi firmy i formularzem",
-          caption: "Sielsko-Zielsko — sekcja kontaktowa i formularz",
+          alt: "Sielsko-Zielsko: podstrona kontaktowa z danymi firmy i formularzem",
+          caption: "Sielsko-Zielsko: sekcja kontaktowa i formularz",
         },
       ],
     },
@@ -225,57 +242,54 @@ export const site = {
   // --- Dodatkowe projekty ----------------------------------------------------
   extraProjects: [
     {
-      glyph: "I",
-      title: "Castle AFK — gra na Roblox",
-      desc: "Gra na platformie Roblox stworzona w 3-osobowym zespole — rozbudowa zamku, rekrutacja bohaterów oraz obrona królestwa przed falami przeciwników.",
-      tags: ["Roblox", "Luau", "Gra 3D", "Zespół 3 os."],
-      url: "https://www.roblox.com/games/114272721778552/Castle-AFK",
-      image: {
-        src: "/projekty/castle-afk.jpg",
-        alt: "Castle AFK — grafika promocyjna gry tower defense na platformie Roblox",
-        caption: "Castle AFK — gra na platformie Roblox",
-      },
-    },
-    {
-      glyph: "II",
-      title: "Kanał YouTube — Rege",
-      desc: "Mój autorski kanał na YouTube (@regedogo) z ponad 3,7 tys. subskrybentów i ponad 130 filmami (stan na grudzień 2026) — materiały gamingowe, montaż wideo oraz własna twórczość internetowa.",
-      tags: ["YouTube", "Montaż wideo", "Twórczość"],
-      url: "https://www.youtube.com/@regedogo",
-      image: {
-        src: "/projekty/youtube-regedogo.png",
-        alt: "Kanał YouTube Rege (@regedogo) — widok strony głównej kanału",
-        caption: "Kanał YouTube — Rege (@regedogo)",
-      },
-    },
-    {
-      glyph: "III",
-      title: "USOS+ — własna aplikacja studencka",
-      desc: "Własna aplikacja desktopowa stworzona w Electronie — plan zajęć, notatki z obsługą LaTeX oraz sprawdziany i zadania. Zapisuje dane na Dysku Google, dzięki czemu nie wymaga osobnego serwera, a zapisane notatki i pliki można przeglądać również na innych urządzeniach (np. w aplikacji Dysk Google na telefonie).",
-      note: "Projekt prywatny na własny użytek — aplikacja nie jest obecnie udostępniana publicznie.",
+      title: "USOS+: aplikacja desktopowa na studia",
+      desc: "Własna aplikacja desktopowa stworzona w Electronie: plan zajęć, notatki z obsługą LaTeX oraz lista sprawdzianów i zadań. Zapisuje dane na Dysku Google, dzięki czemu nie wymaga osobnego serwera, a notatki można przeglądać również na innych urządzeniach (np. w aplikacji Dysk Google na telefonie).",
+      note: "Projekt prywatny na własny użytek. Aplikacja nie jest obecnie udostępniana publicznie.",
       tags: ["Electron", "Dysk Google", "LaTeX", "Desktop"],
       images: [
         {
           src: "/projekty/usos-1.jpg",
-          alt: "USOS+ — ekran główny aplikacji z harmonogramem dnia i synchronizacją Dysku Google",
-          caption: "USOS+ — panel główny (Dziś)",
+          alt: "USOS+: ekran główny aplikacji z harmonogramem dnia i synchronizacją Dysku Google",
+          caption: "USOS+: panel główny (Dziś)",
         },
         {
           src: "/projekty/usos-2.jpg",
-          alt: "USOS+ — tygodniowy plan zajęć z kolorowymi blokami przedmiotów",
-          caption: "USOS+ — tygodniowy plan zajęć",
+          alt: "USOS+: tygodniowy plan zajęć z kolorowymi blokami przedmiotów",
+          caption: "USOS+: tygodniowy plan zajęć",
         },
         {
           src: "/projekty/usos-3.jpg",
-          alt: "USOS+ — edytor notatek z wykładów z renderowaniem wzorów LaTeX",
-          caption: "USOS+ — notatki z obsługą LaTeX",
+          alt: "USOS+: edytor notatek z wykładów z renderowaniem wzorów LaTeX",
+          caption: "USOS+: notatki z obsługą LaTeX",
         },
         {
           src: "/projekty/usos-4.jpg",
-          alt: "USOS+ — widok sprawdzianów, kolokwiów i zadań domowych z priorytetami",
-          caption: "USOS+ — sprawdziany i zadania",
+          alt: "USOS+: widok sprawdzianów, kolokwiów i zadań domowych z priorytetami",
+          caption: "USOS+: sprawdziany i zadania",
         },
       ],
+    },
+    {
+      title: "Castle AFK: gra na platformie Roblox",
+      desc: "Gra na platformie Roblox stworzona w 3-osobowym zespole: rozbudowa zamku, rekrutacja bohaterów oraz obrona królestwa przed falami przeciwników.",
+      tags: ["Roblox", "Luau", "Gra 3D", "Zespół 3 os."],
+      url: "https://www.roblox.com/games/114272721778552/Castle-AFK",
+      image: {
+        src: "/projekty/castle-afk.jpg",
+        alt: "Castle AFK: grafika promocyjna gry tower defense na platformie Roblox",
+        caption: "Castle AFK: gra na platformie Roblox",
+      },
+    },
+    {
+      title: "Kanał YouTube: Rege (@regedogo)",
+      desc: "Autorski kanał na YouTube (@regedogo) z ponad 3,7 tys. subskrybentów i ponad 130 filmami (stan na grudzień 2026): materiały gamingowe, montaż wideo oraz własna twórczość internetowa.",
+      tags: ["YouTube", "Montaż wideo", "Twórczość"],
+      url: "https://www.youtube.com/@regedogo",
+      image: {
+        src: "/projekty/youtube-regedogo.png",
+        alt: "Kanał YouTube Rege (@regedogo): widok strony głównej kanału",
+        caption: "Kanał YouTube: Rege (@regedogo)",
+      },
     },
   ] as Project[],
 
@@ -283,7 +297,8 @@ export const site = {
   // Gdy uzupełnisz dane osoby (za jej zgodą), możesz dodać pola `role` (stanowisko) i `date` (np. "grudzień 2026").
   testimonials: [
     {
-      quote: "Rzetelne podejście do projektu od pierwszego kontaktu aż po wdrożenie strony na serwer. Całość zrealizowana zgodnie z ustaleniami. Z czystym sumieniem polecam każdemu, kto szuka sprawdzonego wykonawcy.",
+      quote:
+        "Rzetelne podejście do projektu od pierwszego kontaktu aż po wdrożenie strony na serwer. Całość zrealizowana zgodnie z ustaleniami. Z czystym sumieniem polecam każdemu, kto szuka sprawdzonego wykonawcy.",
       author: "Zabytkowa Stacja Kolei Wąskotorowej w Rudach",
     },
   ] as Testimonial[],

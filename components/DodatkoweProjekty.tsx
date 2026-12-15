@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import SectionHeading from "./SectionHeading";
 import Lightbox, { type LightboxItem } from "./Lightbox";
 import { site, type Project, type ProjectImage } from "@/config/site";
 
@@ -40,13 +40,7 @@ function ExtraProjectRow({
   };
 
   return (
-    <motion.article
-      className="extra-item"
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.45, delay: index * 0.08 }}
-    >
+    <article className="extra-item">
       {activeImage ? (
         <div className="extra-media">
           <button
@@ -64,7 +58,11 @@ function ExtraProjectRow({
             }
             aria-label={`Powiększ zdjęcie na pełny ekran: ${activeImage.caption ?? activeImage.alt}`}
           >
-            <img src={activeImage.src} alt={activeImage.alt} className="extra-img" />
+            <img
+              src={activeImage.src}
+              alt={activeImage.alt}
+              className="extra-img"
+            />
           </button>
 
           {hasMultiple ? (
@@ -75,7 +73,13 @@ function ExtraProjectRow({
                 onClick={prevSlide}
                 aria-label="Poprzednie zdjęcie"
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
                   <path
                     d="M15 6 L9 12 L15 18"
                     stroke="currentColor"
@@ -91,7 +95,13 @@ function ExtraProjectRow({
                 onClick={nextSlide}
                 aria-label="Następne zdjęcie"
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
                   <path
                     d="M9 6 L15 12 L9 18"
                     stroke="currentColor"
@@ -101,8 +111,8 @@ function ExtraProjectRow({
                   />
                 </svg>
               </button>
-              <span className="extra-counter" aria-hidden="true">
-                {slide + 1}/{gallery.length}
+              <span className="extra-counter" aria-live="polite">
+                {slide + 1} / {gallery.length}
               </span>
             </>
           ) : null}
@@ -111,14 +121,16 @@ function ExtraProjectRow({
 
       <div className="extra-body">
         <div className="extra-meta">
-          <span className="extra-index">{String(index + 1).padStart(2, "0")}</span>
-          <div className="extra-tags">
+          <span className="extra-index">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <ul className="extra-tags" aria-label="Technologie i zakres">
             {project.tags.map((tag) => (
-              <span key={tag} className="extra-tag">
+              <li key={tag} className="extra-tag">
                 {tag}
-              </span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
 
         <h3 className="extra-title">{project.title}</h3>
@@ -133,13 +145,13 @@ function ExtraProjectRow({
             href={project.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="extra-link"
+            className="btn btn-secondary extra-link"
           >
-            Przejdź na stronę →
+            Otwórz stronę
           </a>
         </div>
       ) : null}
-    </motion.article>
+    </article>
   );
 }
 
@@ -149,17 +161,12 @@ export default function DodatkoweProjekty() {
   if (site.extraProjects.length === 0) return null;
 
   return (
-    <section id="dodatkowe" className="extra-section">
+    <section id="dodatkowe" className="section extra-section">
       <div className="container">
-        <header className="extra-head">
-          <p className="extra-eyebrow">Zaplecze techniczne · Poza tworzeniem stron</p>
-          <h2 className="extra-heading">Dodatkowe projekty i doświadczenie</h2>
-          <p className="extra-lead">
-            Głównie zajmuję się tworzeniem stron internetowych, ale poniżej znajdziesz kilka
-            pobocznych projektów — aplikacji desktopowych, gier i twórczości — pokazujących szersze
-            możliwości programistyczne.
-          </p>
-        </header>
+        <SectionHeading
+          title="Projekty poboczne i zaplecze techniczne"
+          lead="Poza stronami dla firm tworzę także aplikacje desktopowe, gry oraz materiały wideo."
+        />
 
         <div className="extra-list">
           {site.extraProjects.map((project, i) => (

@@ -1,70 +1,103 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useScroll } from "framer-motion";
-import { MiniCrest } from "./Ornaments";
+import { BrandMark } from "./Ornaments";
 import { site } from "@/config/site";
 
 const LINKS = [
-  { href: "#start", label: "Start" },
+  { href: "#projekty", label: "Realizacje" },
+  {
+    href: "#opinie",
+    label: site.testimonials.length === 1 ? "Opinia" : "Opinie",
+  },
   { href: "#oferta", label: "Oferta" },
-  { href: "#projekty", label: "Projekty" },
-  { href: "#opinie", label: site.testimonials.length === 1 ? "Opinia" : "Opinie" },
   { href: "#kontakt", label: "Kontakt" },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("start");
-  const { scrollYProgress } = useScroll();
+  const [active, setActive] = useState("");
 
-  // cień/tło nawigacji po przewinięciu
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 16);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // podświetlenie aktywnej sekcji
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            setActive(
+              LINKS.some((link) => link.href === `#${id}`) ? id : ""
+            );
+          }
         });
       },
-      { rootMargin: "-45% 0px -50% 0px" }
+      { rootMargin: "-40% 0px -50% 0px" }
     );
-    LINKS.forEach(({ href }) => {
-      const el = document.getElementById(href.slice(1));
-      if (el) observer.observe(el);
-    });
+    ["start", ...LINKS.map(({ href }) => href.slice(1)), "dodatkowe"].forEach(
+      (id) => {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+      }
+    );
     return () => observer.disconnect();
   }, []);
 
-  // blokada przewijania przy otwartym menu mobilnym
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
 
+  const toggleTheme = () => {
+    const root = document.documentElement;
+    const sysDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const currentIsDark = root.dataset.mode
+      ? root.dataset.mode === "dark"
+      : sysDark;
+    const next = currentIsDark ? "light" : "dark";
+    const systemMode = sysDark ? "dark" : "light";
+
+    if (next === systemMode) {
+      delete root.dataset.mode;
+      try {
+        localStorage.removeItem("portfolio-theme");
+      } catch {
+        // brak dostępu do localStorage
+      }
+    } else {
+      root.dataset.mode = next;
+      try {
+        localStorage.setItem("portfolio-theme", next);
+      } catch {
+        // brak dostępu do localStorage
+      }
+    }
+  };
+
   return (
     <>
-      {/* pasek postępu przewijania */}
-      <motion.div
-        className="progress"
-        style={{ scaleX: scrollYProgress }}
-        aria-hidden="true"
-      />
-
       <header className={scrolled ? "navbar scrolled" : "navbar"}>
-        <div className="nav-inner">
-          <a href="#start" className="brand" aria-label="Przejdź na początek">
-            <MiniCrest letter={site.owner.initials.charAt(0)} />
+        <div className="container nav-inner">
+          <a
+            href="#start"
+            className="brand"
+            aria-label={`${site.owner.firstName} ${site.owner.lastName}, strona główna`}
+          >
+            <BrandMark letter={site.owner.initials} />
             <span>
               {site.owner.firstName} {site.owner.lastName}
             </span>
@@ -75,50 +108,102 @@ export default function Navbar() {
               <a
                 key={href}
                 href={href}
-                className={active === href.slice(1) ? "nav-link active" : "nav-link"}
+                className={
+                  active === href.slice(1) ? "nav-link active" : "nav-link"
+                }
               >
                 {label}
               </a>
             ))}
           </nav>
 
-          <button
-            className={open ? "burger open" : "burger"}
-            aria-label={open ? "Zamknij menu" : "Otwórz menu"}
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
-          >
-            <span />
-            <span />
-          </button>
+          <div className="nav-right">
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={toggleTheme}
+              aria-label="Przełącz motyw jasny lub ciemny"
+              title="Przełącz motyw jasny lub ciemny"
+            >
+              <svg
+                className="theme-icon-moon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <svg
+                className="theme-icon-sun"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                />
+                <path
+                  d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </button>
+
+            <a href="#kontakt" className="btn btn-secondary nav-cta">
+              Bezpłatna wycena
+            </a>
+
+            <button
+              type="button"
+              className={open ? "burger open" : "burger"}
+              aria-label={open ? "Zamknij menu" : "Otwórz menu"}
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              onClick={() => setOpen((v) => !v)}
+            >
+              <span />
+              <span />
+            </button>
+          </div>
         </div>
       </header>
 
-      <AnimatePresence>
-        {open ? (
-          <motion.nav
-            className="mobile-menu"
-            aria-label="Nawigacja mobilna"
-            initial={{ opacity: 0, y: -16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.3 }}
+      {open ? (
+        <nav
+          id="mobile-nav"
+          className="mobile-menu"
+          aria-label="Nawigacja mobilna"
+        >
+          {LINKS.map(({ href, label }) => (
+            <a key={href} href={href} onClick={() => setOpen(false)}>
+              {label}
+            </a>
+          ))}
+          <a
+            href="#kontakt"
+            className="btn btn-primary"
+            onClick={() => setOpen(false)}
           >
-            {LINKS.map(({ href, label }, i) => (
-              <motion.a
-                key={href}
-                href={href}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.06 * i }}
-                onClick={() => setOpen(false)}
-              >
-                {label}
-              </motion.a>
-            ))}
-          </motion.nav>
-        ) : null}
-      </AnimatePresence>
+            Bezpłatna wycena
+          </a>
+        </nav>
+      ) : null}
     </>
   );
 }
