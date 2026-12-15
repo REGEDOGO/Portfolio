@@ -1,15 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { site } from "@/config/site";
 
 type SubmitState = "idle" | "sending" | "sent" | "error";
 
+const QUICK_TOPICS = [
+  "Strona wizytówka",
+  "Landing page",
+  "Strona firmowa",
+  "Sklep internetowy",
+  "Inny projekt",
+];
+
 export default function KontaktForm() {
   const { owner } = site;
   const [status, setStatus] = useState<SubmitState>("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const [selectedChip, setSelectedChip] = useState<string | null>(null);
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -18,6 +27,33 @@ export default function KontaktForm() {
   const [message, setMessage] = useState("");
   const [consent, setConsent] = useState(false);
   const [honey, setHoney] = useState("");
+
+  useEffect(() => {
+    const onSelectOffer = (e: Event) => {
+      const custom = e as CustomEvent<{ name: string; price: string }>;
+      if (!custom.detail) return;
+      const { name: offerName, price } = custom.detail;
+      setSelectedChip(offerName);
+      setSubject(`${offerName} (${price}): zapytanie o wycenę`);
+      if (status === "sent") setStatus("idle");
+    };
+
+    window.addEventListener("portfolio:select-offer", onSelectOffer);
+    return () =>
+      window.removeEventListener("portfolio:select-offer", onSelectOffer);
+  }, [status]);
+
+  const handleQuickTopic = (topic: string) => {
+    setSelectedChip(topic);
+    const matchingOffer = site.offers.find((o) => o.name === topic);
+    if (matchingOffer) {
+      setSubject(
+        `${matchingOffer.name} (${matchingOffer.price}): zapytanie o wycenę`
+      );
+    } else {
+      setSubject("Projekt indywidualny: zapytanie o wycenę");
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -59,6 +95,7 @@ export default function KontaktForm() {
       }
 
       setStatus("sent");
+      setSelectedChip(null);
       setName("");
       setEmail("");
       setPhone("");
@@ -109,6 +146,27 @@ export default function KontaktForm() {
             className="kform-honey"
             aria-hidden="true"
           />
+
+          <div className="quick-topics" role="group" aria-label="Szybki wybór tematu">
+            <span className="quick-topics-label">Czego dotyczy zapytanie:</span>
+            <div className="quick-topics-list">
+              {QUICK_TOPICS.map((topic) => (
+                <button
+                  key={topic}
+                  type="button"
+                  aria-pressed={selectedChip === topic}
+                  className={
+                    selectedChip === topic
+                      ? "topic-chip active"
+                      : "topic-chip"
+                  }
+                  onClick={() => handleQuickTopic(topic)}
+                >
+                  {topic}
+                </button>
+              ))}
+            </div>
+          </div>
 
           <div className="kform-row">
             <label className="kfield">
@@ -161,7 +219,10 @@ export default function KontaktForm() {
                 required
                 placeholder="Strona firmowa i wycena"
                 value={subject}
-                onChange={(e) => setSubject(e.target.value)}
+                onChange={(e) => {
+                  setSubject(e.target.value);
+                  setSelectedChip(null);
+                }}
               />
             </label>
           </div>

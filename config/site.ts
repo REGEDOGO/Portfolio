@@ -23,14 +23,29 @@ export type HeroFact = {
   value: string;
 };
 
+export type HeroHighlight = {
+  value: string;
+  label: string;
+};
+
+export type ProcessStep = {
+  shortTitle: string;
+  title: string;
+  duration: string;
+  desc: string;
+  deliverable: string;
+};
+
 export type ProjectImage = {
   src: string;
   alt: string;
   caption?: string;
+  label?: string;
 };
 
 export type Project = {
   glyph?: string;
+  shortName?: string;
   title: string;
   desc: string;
   note?: string;
@@ -64,9 +79,23 @@ export const site = {
   },
 
   hero: {
-    motto: "Tworzę szybkie strony i sklepy dla polskich firm.",
+    motto: "Strony i sklepy internetowe dla polskich firm.",
     tagline:
-      "Pracujesz bezpośrednio z programistą, od projektu po wdrożenie na Twojej domenie, z jasnym cennikiem od\u00A01\u00A0000\u00A0zł.",
+      "Projektuję i koduję bezpośrednio, bez pośredników agencji i bez doliczania 23%\u00A0VAT.",
+    highlights: [
+      {
+        value: "od\u00A01\u00A0000\u00A0zł",
+        label: "Cena wyjściowa",
+      },
+      {
+        value: "5 do 20 dni",
+        label: "Czas wdrożenia",
+      },
+      {
+        value: "0%\u00A0VAT",
+        label: "Bezpośrednia umowa",
+      },
+    ] as HeroHighlight[],
     facts: [
       {
         label: "Wykształcenie",
@@ -92,7 +121,7 @@ export const site = {
         "Od 1 do 3 podstron, indywidualny projekt graficzny, formularz kontaktowy, wersja mobilna oraz podstawowe SEO",
       plainScope:
         "Krótka, przejrzysta strona z ofertą i danymi kontaktowymi. Dobrze wygląda na telefonie i łatwiej ją znaleźć w Google.",
-      price: "od 1\u00A0000\u00A0zł",
+      price: "od\u00A01\u00A0000\u00A0zł",
     },
     {
       name: "Landing page",
@@ -101,7 +130,7 @@ export const site = {
         "Strona docelowa pod kampanię, sekcje sprzedażowe, konfiguracja formularzy i podpięcie analityki",
       plainScope:
         "Jedna konkretna strona nastawiona na zapytania o wybraną usługę lub produkt, z czytelnym układem i podglądem statystyk odwiedzin.",
-      price: "od 1\u00A0200\u00A0zł",
+      price: "od\u00A01\u00A0200\u00A0zł",
     },
     {
       name: "Strona firmowa",
@@ -110,7 +139,7 @@ export const site = {
         "Do 8 podstron, panel CMS do samodzielnej edycji treści, aktualności lub blog, galeria oraz pełna optymalizacja SEO",
       plainScope:
         "Pełna strona z kilkoma zakładkami, galerią zdjęć i aktualnościami. Dostajesz prosty panel, w którym sam zmienisz tekst lub dodasz zdjęcie bez znajomości kodu.",
-      price: "od 2\u00A0200\u00A0zł",
+      price: "od\u00A02\u00A0200\u00A0zł",
       featured: true,
     },
     {
@@ -120,7 +149,7 @@ export const site = {
         "Katalog produktów, koszyk, płatności online (BLIK i karta), panel zamówień oraz integracje z kurierami i paczkomatami",
       plainScope:
         "Gotowy sklep, w którym klienci wybierają produkty, płacą online, a Ty wygodnie nadajesz paczki kurierem albo do paczkomatu.",
-      price: "od 3\u00A0800\u00A0zł",
+      price: "od\u00A03\u00A0800\u00A0zł",
     },
     {
       name: "Rozwiązania indywidualne",
@@ -157,7 +186,52 @@ export const site = {
     },
   ] as PricingDetail[],
 
-  // --- Przebieg współpracy ---------------------------------------------------
+  // --- Przebieg współpracy (interaktywna oś czasu) --------------------------
+  processSteps: [
+    {
+      shortTitle: "Rozmowa",
+      title: "Rozmowa i poznanie potrzeb",
+      duration: "Dzień 1",
+      desc: "Ustalamy cel nowej strony, grupę odbiorców, najważniejsze podstrony oraz materiały, którymi już dysponujesz.",
+      deliverable: "Efekt: spisany zakres funkcji i struktura strony",
+    },
+    {
+      shortTitle: "Wycena",
+      title: "Dokładna wycena i harmonogram",
+      duration: "1 do 2 dni",
+      desc: "Po poznaniu zakresu potwierdzam ostateczną kwotę, wysokość zaliczki (od 30 do 50%) oraz konkretny termin oddania projektu.",
+      deliverable: "Efekt: wiążąca wycena bez ukrytych dopłat",
+    },
+    {
+      shortTitle: "Projekt",
+      title: "Projekt graficzny do akceptacji",
+      duration: "2 do 4 dni",
+      desc: "Przygotowuję układ kluczowych sekcji i widoku na telefon, abyś zobaczył kierunek wizualny przed rozpoczęciem kodowania.",
+      deliverable: "Efekt: makieta wizualna gotowa do Twoich uwag",
+    },
+    {
+      shortTitle: "Kodowanie",
+      title: "Kodowanie i wdrożenie funkcji",
+      duration: "3 do 10 dni",
+      desc: "Buduję właściwą stronę, podpinam formularze, panel CMS lub płatności, dbając o szybkość ładowania oraz 2 tury poprawek.",
+      deliverable: "Efekt: działająca strona pod linkiem testowym",
+    },
+    {
+      shortTitle: "Publikacja",
+      title: "Testy i uruchomienie na domenie",
+      duration: "1 do 2 dni",
+      desc: "Weryfikuję poprawność na telefonach i komputerach, konfiguruję podstawowe SEO oraz certyfikat SSL na Twoim hostingu.",
+      deliverable: "Efekt: opublikowana strona i przekazanie praw do kodu",
+    },
+    {
+      shortTitle: "Wsparcie",
+      title: "Opieka techniczna po starcie",
+      duration: "30 dni w cenie",
+      desc: "Przez pierwszy miesiąc po wdrożeniu pomagam przy drobnych aktualizacjach, pytaniach o obsługę i utrzymaniu strony.",
+      deliverable: "Efekt: miesiąc bezpłatnego wsparcia technicznego",
+    },
+  ] as ProcessStep[],
+
   process: [
     "Rozmowa o potrzebach: ustalamy cel strony, grupę odbiorców i zakres funkcji",
     "Wycena i harmonogram: potwierdzamy dokładną kwotę, zaliczkę i terminy etapów",
@@ -170,6 +244,7 @@ export const site = {
   // --- Projekty (strony internetowe) -----------------------------------------
   projects: [
     {
+      shortName: "Kolejka Rudy",
       title: "Zabytkowa Stacja Kolei Wąskotorowej w Rudach",
       desc: "Oficjalna strona internetowa zabytkowej stacji kolejki wąskotorowej w Rudach z przejrzystym rozkładem jazdy, aktualnościami, galerią zdjęć i najważniejszymi informacjami dla odwiedzających.",
       tags: ["WordPress", "Elementor", "Strona firmowa", "RWD"],
@@ -179,9 +254,11 @@ export const site = {
         src: "/projekty/kolejkarudy.png",
         alt: "Strona główna Zabytkowej Stacji Kolei Wąskotorowej w Rudach z sekcją powitalną i aktualnościami",
         caption: "Kolejka Rudy: strona główna i aktualności",
+        label: "Strona główna",
       },
     },
     {
+      shortName: "Stal i Honor",
       title: "Stal i Honor: kuźnia artystyczna",
       desc: "Projekt koncepcyjny strony i sklepu online dla kuźni artystycznej (niezrealizowany komercyjnie). Planowane funkcje obejmują katalog ręcznie kutych realizacji, galerię, ofertę lekcji kowalstwa, renowacje oraz formularz wyceny.",
       tags: ["Next.js", "TypeScript", "E-commerce", "RWD"],
@@ -191,25 +268,30 @@ export const site = {
           src: "/projekty/kuznia-1.png",
           alt: "Stal i Honor: ekran główny kuźni artystycznej z hasłem Ogień. Stal. Honor.",
           caption: "Stal i Honor: sekcja główna",
+          label: "Sekcja główna",
         },
         {
           src: "/projekty/kuznia-2.png",
           alt: "Stal i Honor: sekcja Centrum kuźni z kartami ścieżek pracowni",
           caption: "Stal i Honor: nawigacja pracowni",
+          label: "Nawigacja",
         },
         {
           src: "/projekty/kuznia-3.png",
           alt: "Stal i Honor: katalog wybranych realizacji kowalskich",
           caption: "Stal i Honor: katalog realizacji",
+          label: "Realizacje",
         },
         {
           src: "/projekty/kuznia-4.png",
           alt: "Stal i Honor: sklep online z ręcznie kutym rękodziełem gotowym do wysyłki",
           caption: "Stal i Honor: sklep z wyrobami gotowymi",
+          label: "Sklep online",
         },
       ],
     },
     {
+      shortName: "Sielsko-Zielsko",
       title: "Sielsko-Zielsko: kwiaciarnia i rękodzieło",
       desc: "Projekt koncepcyjny strony internetowej dla wiejskiej kwiaciarni i pracowni rękodzieła (niezrealizowany komercyjnie). Planowane funkcje obejmują prezentację bukietów i warsztatów, filtrowaną galerię zdjęć, sekcję sklepu handmade z drewnianymi dekoracjami oraz formularz kontaktowy.",
       tags: ["React", "TypeScript", "Sklep Handmade", "RWD"],
@@ -219,21 +301,25 @@ export const site = {
           src: "/projekty/kwiaciarnia-1.jpg",
           alt: "Sielsko-Zielsko: strona główna kwiaciarni z godzinami otwarcia i adresem",
           caption: "Sielsko-Zielsko: strona główna",
+          label: "Strona główna",
         },
         {
           src: "/projekty/kwiaciarnia-2.jpg",
           alt: "Sielsko-Zielsko: filtrowana galeria zdjęć bukietów, wnętrza i warsztatów",
           caption: "Sielsko-Zielsko: filtrowana galeria zdjęć",
+          label: "Galeria zdjęć",
         },
         {
           src: "/projekty/kwiaciarnia-3.jpg",
           alt: "Sielsko-Zielsko: sklep handmade z drewnianymi dekoracjami i świecznikami",
           caption: "Sielsko-Zielsko: sklep handmade",
+          label: "Sklep handmade",
         },
         {
           src: "/projekty/kwiaciarnia-4.jpg",
           alt: "Sielsko-Zielsko: podstrona kontaktowa z danymi firmy i formularzem",
           caption: "Sielsko-Zielsko: sekcja kontaktowa i formularz",
+          label: "Kontakt",
         },
       ],
     },
@@ -251,21 +337,25 @@ export const site = {
           src: "/projekty/usos-1.jpg",
           alt: "USOS+: ekran główny aplikacji z harmonogramem dnia i synchronizacją Dysku Google",
           caption: "USOS+: panel główny (Dziś)",
+          label: "Panel główny",
         },
         {
           src: "/projekty/usos-2.jpg",
           alt: "USOS+: tygodniowy plan zajęć z kolorowymi blokami przedmiotów",
           caption: "USOS+: tygodniowy plan zajęć",
+          label: "Plan zajęć",
         },
         {
           src: "/projekty/usos-3.jpg",
           alt: "USOS+: edytor notatek z wykładów z renderowaniem wzorów LaTeX",
           caption: "USOS+: notatki z obsługą LaTeX",
+          label: "Notatki LaTeX",
         },
         {
           src: "/projekty/usos-4.jpg",
           alt: "USOS+: widok sprawdzianów, kolokwiów i zadań domowych z priorytetami",
           caption: "USOS+: sprawdziany i zadania",
+          label: "Zadania",
         },
       ],
     },

@@ -52,7 +52,7 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var m=localStorage.getItem("portfolio-theme");if(m==="light"||m==="dark")document.documentElement.dataset.mode=m;}catch(e){}`,
+            __html: `document.documentElement.classList.add("js");try{var m=localStorage.getItem("portfolio-theme");if(m==="light"||m==="dark")document.documentElement.dataset.mode=m;}catch(e){}`,
           }}
         />
       </head>

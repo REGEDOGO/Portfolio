@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import Lightbox, { type LightboxItem } from "./Lightbox";
 import { site, type Project, type ProjectImage } from "@/config/site";
@@ -9,6 +10,8 @@ type LightboxState = {
   items: LightboxItem[];
   index: number;
 };
+
+type ProjectFilter = "all" | "live" | "concept";
 
 function ConceptCard({
   project,
@@ -57,9 +60,10 @@ function ConceptCard({
             aria-label={`Powiększ zdjęcie na pełny ekran: ${activeImage.caption ?? activeImage.alt}`}
           >
             <img
+              key={activeImage.src}
               src={activeImage.src}
               alt={activeImage.alt}
-              className="project-img"
+              className="project-img project-img--enter"
             />
             <span className="zoom-badge" aria-hidden="true">
               Powiększ
@@ -122,6 +126,27 @@ function ConceptCard({
         </div>
       ) : null}
 
+      {hasMultiple ? (
+        <div
+          className="screen-pills"
+          role="tablist"
+          aria-label={`Widoki projektu ${project.title}`}
+        >
+          {gallery.map((img, idx) => (
+            <button
+              key={img.src}
+              type="button"
+              role="tab"
+              aria-selected={idx === slide}
+              className={idx === slide ? "screen-pill active" : "screen-pill"}
+              onClick={() => setSlide(idx)}
+            >
+              {img.label ?? `Widok ${idx + 1}`}
+            </button>
+          ))}
+        </div>
+      ) : null}
+
       <div className="project-body">
         {project.status ? (
           <p className="project-status">{project.status}</p>
@@ -144,91 +169,134 @@ function ConceptCard({
 }
 
 export default function Projekty() {
+  const [filter, setFilter] = useState<ProjectFilter>("all");
   const [lightbox, setLightbox] = useState<LightboxState | null>(null);
-  const [featured, ...concepts] = site.projects;
+
+  const liveProjects = site.projects.filter((p) => Boolean(p.url));
+  const conceptProjects = site.projects.filter((p) => !p.url);
+
+  const featured = filter !== "concept" ? liveProjects[0] : undefined;
   const featuredImage = featured?.image;
+  const shownConcepts = filter !== "live" ? conceptProjects : [];
 
   return (
     <section id="projekty" className="section">
       <div className="container">
-        <SectionHeading
-          title="Realizacje i projekty koncepcyjne"
-          lead="Przegląd wdrożonej strony komercyjnej oraz autorskich projektów koncepcyjnych z informacją o technologiach i planowanym zakresie funkcji."
-        />
+        <Reveal className="projekty-head-row">
+          <SectionHeading
+            title="Realizacje i projekty koncepcyjne"
+            lead="Przegląd wdrożonej strony komercyjnej oraz autorskich projektów koncepcyjnych z podglądem poszczególnych ekranów."
+          />
+
+          <div
+            className="filter-group"
+            role="group"
+            aria-label="Filtruj projekty"
+          >
+            <button
+              type="button"
+              aria-pressed={filter === "all"}
+              className={filter === "all" ? "filter-btn active" : "filter-btn"}
+              onClick={() => setFilter("all")}
+            >
+              Wszystkie ({site.projects.length})
+            </button>
+            <button
+              type="button"
+              aria-pressed={filter === "live"}
+              className={filter === "live" ? "filter-btn active" : "filter-btn"}
+              onClick={() => setFilter("live")}
+            >
+              Wdrożenia ({liveProjects.length})
+            </button>
+            <button
+              type="button"
+              aria-pressed={filter === "concept"}
+              className={
+                filter === "concept" ? "filter-btn active" : "filter-btn"
+              }
+              onClick={() => setFilter("concept")}
+            >
+              Koncepcje ({conceptProjects.length})
+            </button>
+          </div>
+        </Reveal>
 
         {featured ? (
-          <article className="case-study">
-            {featuredImage ? (
-              <div className="case-media">
-                <button
-                  type="button"
-                  className="project-img-btn"
-                  onClick={() =>
-                    setLightbox({
-                      items: [
-                        {
-                          src: featuredImage.src,
-                          alt: featuredImage.alt,
-                          caption: featuredImage.caption ?? featured.title,
-                        },
-                      ],
-                      index: 0,
-                    })
-                  }
-                  aria-label={`Powiększ podgląd realizacji: ${featured.title}`}
-                >
-                  <img
-                    src={featuredImage.src}
-                    alt={featuredImage.alt}
-                    width={920}
-                    height={1024}
-                    className="project-img"
-                  />
-                  <span className="zoom-badge" aria-hidden="true">
-                    Powiększ
-                  </span>
-                </button>
-              </div>
-            ) : null}
-
-            <div className="case-body">
-              {featured.status ? (
-                <p className="project-status project-status--live">
-                  {featured.status}
-                </p>
-              ) : null}
-              <h3 className="case-title">{featured.title}</h3>
-              <p className="case-desc">{featured.desc}</p>
-
-              <ul className="tag-list" aria-label="Wykorzystane technologie">
-                {featured.tags.map((tag) => (
-                  <li key={tag} className="tag">
-                    {tag}
-                  </li>
-                ))}
-              </ul>
-
-              {featured.url ? (
-                <div className="case-actions">
-                  <a
-                    className="btn btn-secondary"
-                    href={featured.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
+          <Reveal delay={80}>
+            <article className="case-study">
+              {featuredImage ? (
+                <div className="case-media">
+                  <button
+                    type="button"
+                    className="project-img-btn"
+                    onClick={() =>
+                      setLightbox({
+                        items: [
+                          {
+                            src: featuredImage.src,
+                            alt: featuredImage.alt,
+                            caption: featuredImage.caption ?? featured.title,
+                          },
+                        ],
+                        index: 0,
+                      })
+                    }
+                    aria-label={`Powiększ podgląd realizacji: ${featured.title}`}
                   >
-                    Otwórz kolejkarudy.pl
-                  </a>
+                    <img
+                      src={featuredImage.src}
+                      alt={featuredImage.alt}
+                      width={920}
+                      height={1024}
+                      className="project-img"
+                    />
+                    <span className="zoom-badge" aria-hidden="true">
+                      Powiększ
+                    </span>
+                  </button>
                 </div>
               ) : null}
-            </div>
-          </article>
+
+              <div className="case-body">
+                {featured.status ? (
+                  <p className="project-status project-status--live">
+                    {featured.status}
+                  </p>
+                ) : null}
+                <h3 className="case-title">{featured.title}</h3>
+                <p className="case-desc">{featured.desc}</p>
+
+                <ul className="tag-list" aria-label="Wykorzystane technologie">
+                  {featured.tags.map((tag) => (
+                    <li key={tag} className="tag">
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+
+                {featured.url ? (
+                  <div className="case-actions">
+                    <a
+                      className="btn btn-secondary"
+                      href={featured.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Otwórz kolejkarudy.pl
+                    </a>
+                  </div>
+                ) : null}
+              </div>
+            </article>
+          </Reveal>
         ) : null}
 
-        {concepts.length > 0 ? (
-          <div className="concepts-block">
+        {shownConcepts.length > 0 ? (
+          <Reveal className="concepts-block" delay={120}>
             <h3 className="subsection-title">Projekty koncepcyjne</h3>
             <div className="concepts-grid">
-              {concepts.map((project) => (
+              {shownConcepts.map((project) => (
                 <ConceptCard
                   key={project.title}
                   project={project}
@@ -236,47 +304,49 @@ export default function Projekty() {
                 />
               ))}
             </div>
-          </div>
+          </Reveal>
         ) : null}
 
         {/* Opinia klienta */}
-        <div id="opinie" className="testimonial-band">
-          <div className="testimonial-head">
-            <h2 className="h2 h2--compact">
-              {site.testimonials.length === 1
-                ? "Opinia klienta"
-                : "Opinie klientów"}
-            </h2>
-            <p className="testimonial-sub">
-              Rekomendacja po wdrożeniu strony komercyjnej.
-            </p>
-          </div>
-
-          <div className="testimonial-content">
-            {site.testimonials.length > 0 ? (
-              <div className="testimonials-stack">
-                {site.testimonials.map((item) => (
-                  <blockquote key={item.author} className="testimonial-item">
-                    <p className="testimonial-quote">„{item.quote}”</p>
-                    {item.result ? (
-                      <p className="testimonial-result">{item.result}</p>
-                    ) : null}
-                    <footer className="testimonial-author">
-                      <strong>{item.author}</strong>
-                      {item.role ? <span>, {item.role}</span> : null}
-                      {item.date ? <span>, {item.date}</span> : null}
-                    </footer>
-                  </blockquote>
-                ))}
-              </div>
-            ) : (
-              <p className="testimonial-empty">
-                Zbieram pierwsze rekomendacje oraz opisy efektów zrealizowanych
-                stron.
+        <Reveal delay={80}>
+          <div id="opinie" className="testimonial-band">
+            <div className="testimonial-head">
+              <h2 className="h2 h2--compact">
+                {site.testimonials.length === 1
+                  ? "Opinia klienta"
+                  : "Opinie klientów"}
+              </h2>
+              <p className="testimonial-sub">
+                Rekomendacja po wdrożeniu strony komercyjnej.
               </p>
-            )}
+            </div>
+
+            <div className="testimonial-content">
+              {site.testimonials.length > 0 ? (
+                <div className="testimonials-stack">
+                  {site.testimonials.map((item) => (
+                    <blockquote key={item.author} className="testimonial-item">
+                      <p className="testimonial-quote">„{item.quote}”</p>
+                      {item.result ? (
+                        <p className="testimonial-result">{item.result}</p>
+                      ) : null}
+                      <footer className="testimonial-author">
+                        <strong>{item.author}</strong>
+                        {item.role ? <span>, {item.role}</span> : null}
+                        {item.date ? <span>, {item.date}</span> : null}
+                      </footer>
+                    </blockquote>
+                  ))}
+                </div>
+              ) : (
+                <p className="testimonial-empty">
+                  Zbieram pierwsze rekomendacje oraz opisy efektów zrealizowanych
+                  stron.
+                </p>
+              )}
+            </div>
           </div>
-        </div>
+        </Reveal>
       </div>
 
       <Lightbox
